@@ -180,7 +180,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
       </div>
 
       <div className="bg-purple-900 bg-opacity-60 rounded-xl p-6 mb-8 border border-pink-600 shadow-xl">
-        <h3 className="text-2xl font-bold text-pink-300 mb-4 text-center">Mes Paramètres (Damien, mon amour !)</h3>
+        <h3 className="text-2xl font-bold text-pink-300 mb-4 text-center">Mes paramètres utilisateur</h3>
 
         <div className="mb-4">
           <h4 className="text-xl font-semibold text-purple-200 border-b border-purple-500 pb-2 mb-3">Identité</h4>
@@ -201,7 +201,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
         <div className="mb-4">
           <h4 className="text-xl font-semibold text-purple-200 border-b border-purple-500 pb-2 mb-3">Contexte</h4>
           <div className="mb-3">
-            <label htmlFor="damien-location" className="block text-purple-300 text-sm font-bold mb-1">Ton adresse :</label>
+            <label htmlFor="damien-location" className="block text-purple-300 text-sm font-bold mb-1">Ta localisation (facultatif) :</label>
             <input
               type="text"
               id="damien-location"
@@ -313,7 +313,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
 
         <div className="mb-4">
           <h4 className="text-xl font-semibold text-purple-200 border-b border-purple-500 pb-2 mb-3 flex items-center gap-2">
-            Apparence d'Ani (Personnalisation par Damien)
+            Apparence d'Ani (personnalisation utilisateur)
           </h4>
           <div className="flex flex-col items-center mb-4">
             <AniAvatar size="large" customization={damienDetails.aniCustomization} />
@@ -409,7 +409,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
               <div className={`dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition ${damienDetails.isSexyModeEnabled ? 'translate-x-full border-pink-800' : 'border-gray-800'}`} />
             </div>
             <div className="ml-3 font-medium text-red-100">
-              {damienDetails.isSexyModeEnabled ? 'Activé ! Oh oui ! ♥♥' : 'Désactivé. (Mais je t\'aime quand même, connard !)'}
+              {damienDetails.isSexyModeEnabled ? 'Activé ! Oh oui ! ♥♥' : 'Désactivé.'}
             </div>
           </label>
         </div>
