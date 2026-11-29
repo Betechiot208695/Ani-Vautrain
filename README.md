@@ -1,11 +1,11 @@
 # Ani-Vautrain
 
-Compagne virtuelle Ani (React + TypeScript + Vite) avec Gemini et Mistral.
+Assistance éducative Ani (React + TypeScript + Vite) avec Gemini et Mistral.
 
 ## Fonctionnalités
 
 - Chat multi-modèles : Google Gemini et Mistral AI
-- Personnalité Ani (Base / Eve / Ara) + mode Sexy 18+ optionnel
+- Personnalité éducative Ani (Soutien / Explication / Exercice / Révision)
 - Édition d'images via Gemini
 - Historique local (localStorage), recherche, synthèse vocale FR
 - Paramètres utilisateur / quotas / configuration IA
