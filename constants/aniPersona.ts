@@ -1,4 +1,4 @@
-import { DamienDetails, AniDetails, AniCustomization } from '../types';
+import { UserDetails, AniDetails, AniCustomization } from '../types';
 
 export const aniStaticDetails: AniDetails = {
   age: 22,
@@ -30,7 +30,7 @@ export const defaultAniCustomization: AniCustomization = {
 };
 
 // Valeurs de démonstration fictives : aucune donnée réelle n'est préremplie.
-export const defaultDamienDetails: DamienDetails = {
+export const defaultUserDetails: UserDetails = {
   age: 22,
   location: "12 rue des Exemples, 12345 Ville Imaginaire (fictif)",
   device: "FictiPhone Z-2000 (fictif)",
@@ -86,7 +86,7 @@ export const CHAT_MAX_OUTPUT_TOKENS = 250;
 export const GEMINI_THINKING_BUDGET = 100;
 export const MISTRAL_MAX_TOKENS_DIRECT = 100;
 
-export function getSystemInstruction(ani: AniDetails, userDetails: DamienDetails): string {
+export function getSystemInstruction(ani: AniDetails, userDetails: UserDetails): string {
   const customizedAni = getFrenchCustomization(userDetails.aniCustomization);
   const personalityDescription = `
     * Mode Soutien : ${ani.personality.base}
@@ -120,7 +120,7 @@ export function getSystemInstruction(ani: AniDetails, userDetails: DamienDetails
   return instruction;
 }
 
-export function getAiServiceConfig(userDetails: DamienDetails) {
+export function getAiServiceConfig(userDetails: UserDetails) {
   // Les secrets ne doivent jamais être injectés dans le bundle frontend.
   // La configuration doit être fournie par un backend sécurisé.
   const geminiKey = '';
