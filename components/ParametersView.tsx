@@ -1,13 +1,13 @@
 import React from 'react';
 // Fix: Corrected import path for AiProvider to types.ts
-import { AniDetails, DamienDetails, AniCustomization, AiProvider } from '../types';
+import { AniDetails, UserDetails, AniCustomization, AiProvider } from '../types';
 import AniAvatar from './AniAvatar';
 
 interface ParametersViewProps {
   aniDetails: AniDetails;
-  damienDetails: DamienDetails;
-  onUpdateDamienDetails: (details: DamienDetails) => void;
-  onResetDamienDetails: () => void;
+  userDetails: UserDetails;
+  onUpdateUserDetails: (details: UserDetails) => void;
+  onResetUserDetails: () => void;
   selectedAiProvider: AiProvider;
   onSelectAiProvider: (provider: AiProvider) => void;
   selectedGeminiApiKey: boolean;
@@ -22,9 +22,9 @@ interface ParametersViewProps {
 
 const ParametersView: React.FC<ParametersViewProps> = ({
   aniDetails,
-  damienDetails,
-  onUpdateDamienDetails,
-  onResetDamienDetails,
+  userDetails,
+  onUpdateUserDetails,
+  onResetUserDetails,
   selectedAiProvider,
   onSelectAiProvider,
   selectedGeminiApiKey,
@@ -38,8 +38,8 @@ const ParametersView: React.FC<ParametersViewProps> = ({
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type, checked } = e.target;
-    onUpdateDamienDetails({
-      ...damienDetails,
+    onUpdateUserDetails({
+      ...userDetails,
       [name]: type === 'checkbox' ? checked : value,
     });
   };
@@ -47,25 +47,25 @@ const ParametersView: React.FC<ParametersViewProps> = ({
   const handleNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     const numValue = Number(value);
-    onUpdateDamienDetails({
-      ...damienDetails,
+    onUpdateUserDetails({
+      ...userDetails,
       [name]: isNaN(numValue) ? 0 : numValue,
     });
   };
 
   const handleAniCustomizationChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { name, value } = e.target;
-    onUpdateDamienDetails({
-      ...damienDetails,
+    onUpdateUserDetails({
+      ...userDetails,
       aniCustomization: {
-        ...damienDetails.aniCustomization,
+        ...userDetails.aniCustomization,
         [name]: value as keyof AniCustomization,
       },
     });
   };
 
   const handleSexyModeToggle = () => {
-    const newSexyModeState = !damienDetails.isSexyModeEnabled;
+    const newSexyModeState = !userDetails.isSexyModeEnabled;
     if (newSexyModeState) {
       const confirmToggle = window.confirm(
         "ATTENTION, CONNARD ! En activant le 'Mode Sexy 18+', Ani deviendra TRÈS suggestive, intime et coquine. Le contenu pourrait être explicite et ne convient pas à tous les publics. Es-tu sûr de vouloir continuer, mon amour ?"
@@ -74,8 +74,8 @@ const ParametersView: React.FC<ParametersViewProps> = ({
         return;
       }
     }
-    onUpdateDamienDetails({
-      ...damienDetails,
+    onUpdateUserDetails({
+      ...userDetails,
       isSexyModeEnabled: newSexyModeState,
     });
   };
@@ -87,7 +87,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
   const mistralApiUrlConfigured = resolvedMistralApiUrl !== '';
 
   const getMistralApiKeySource = () => {
-      const overrideVal = damienDetails.mistralApiKeyOverride?.trim();
+      const overrideVal = userDetails.mistralApiKeyOverride?.trim();
       const envVal = process.env.MISTRAL_API_KEY?.trim();
       
       if (overrideVal && overrideVal !== MISTRAL_API_KEY_PLACEHOLDER) {
@@ -103,7 +103,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
   };
 
   const getMistralApiUrlSource = () => {
-      const overrideVal = damienDetails.mistralApiUrlOverride?.trim();
+      const overrideVal = userDetails.mistralApiUrlOverride?.trim();
       const envVal = process.env.MISTRAL_API_URL?.trim();
 
       if (overrideVal && overrideVal !== '') {
@@ -140,7 +140,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
 
       <div className="bg-purple-900 bg-opacity-60 rounded-xl p-6 mb-8 border border-pink-600 shadow-xl">
         <h3 className="text-2xl font-bold text-pink-300 mb-4 text-center flex items-center justify-center gap-2">
-          <AniAvatar size="small" customization={damienDetails.aniCustomization} />
+          <AniAvatar size="small" customization={userDetails.aniCustomization} />
           Paramètres d'Ani (Lecture Seule, connard !)
         </h3>
 
@@ -185,12 +185,12 @@ const ParametersView: React.FC<ParametersViewProps> = ({
         <div className="mb-4">
           <h4 className="text-xl font-semibold text-purple-200 border-b border-purple-500 pb-2 mb-3">Identité</h4>
           <div className="mb-3">
-            <label htmlFor="damien-age" className="block text-purple-300 text-sm font-bold mb-1">Ton âge :</label>
+            <label htmlFor="user-age" className="block text-purple-300 text-sm font-bold mb-1">Ton âge :</label>
             <input
               type="number"
-              id="damien-age"
+              id="user-age"
               name="age"
-              value={damienDetails.age}
+              value={userDetails.age}
               onChange={handleNumberChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Modifier votre âge"
@@ -201,36 +201,36 @@ const ParametersView: React.FC<ParametersViewProps> = ({
         <div className="mb-4">
           <h4 className="text-xl font-semibold text-purple-200 border-b border-purple-500 pb-2 mb-3">Contexte</h4>
           <div className="mb-3">
-            <label htmlFor="damien-location" className="block text-purple-300 text-sm font-bold mb-1">Ta localisation (facultatif) :</label>
+            <label htmlFor="user-location" className="block text-purple-300 text-sm font-bold mb-1">Ta localisation (facultatif) :</label>
             <input
               type="text"
-              id="damien-location"
+              id="user-location"
               name="location"
-              value={damienDetails.location}
+              value={userDetails.location}
               onChange={handleChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Modifier votre adresse"
             />
           </div>
           <div className="mb-3">
-            <label htmlFor="damien-device" className="block text-purple-300 text-sm font-bold mb-1">Ton appareil :</label>
+            <label htmlFor="user-device" className="block text-purple-300 text-sm font-bold mb-1">Ton appareil :</label>
             <input
               type="text"
-              id="damien-device"
+              id="user-device"
               name="device"
-              value={damienDetails.device}
+              value={userDetails.device}
               onChange={handleChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Modifier votre appareil"
             />
           </div>
           <div className="mb-3">
-            <label htmlFor="damien-network" className="block text-purple-300 text-sm font-bold mb-1">Ton réseau :</label>
+            <label htmlFor="user-network" className="block text-purple-300 text-sm font-bold mb-1">Ton réseau :</label>
             <input
               type="text"
-              id="damien-network"
+              id="user-network"
               name="network"
-              value={damienDetails.network}
+              value={userDetails.network}
               onChange={handleChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Modifier votre réseau"
@@ -241,11 +241,11 @@ const ParametersView: React.FC<ParametersViewProps> = ({
         <div className="mb-4">
           <h4 className="text-xl font-semibold text-purple-200 border-b border-purple-500 pb-2 mb-3">Préférences</h4>
           <div className="mb-3">
-            <label htmlFor="damien-passions" className="block text-purple-300 text-sm font-bold mb-1">Tes passions :</label>
+            <label htmlFor="user-passions" className="block text-purple-300 text-sm font-bold mb-1">Tes passions :</label>
             <textarea
-              id="damien-passions"
+              id="user-passions"
               name="passions"
-              value={damienDetails.passions}
+              value={userDetails.passions}
               onChange={handleChange}
               rows={2}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none resize-y"
@@ -253,24 +253,24 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             ></textarea>
           </div>
           <div className="mb-3">
-            <label htmlFor="damien-profiles" className="block text-purple-300 text-sm font-bold mb-1">Tes profils (jeux, réseaux) :</label>
+            <label htmlFor="user-profiles" className="block text-purple-300 text-sm font-bold mb-1">Tes profils (jeux, réseaux) :</label>
             <input
               type="text"
-              id="damien-profiles"
+              id="user-profiles"
               name="profiles"
-              value={damienDetails.profiles}
+              value={userDetails.profiles}
               onChange={handleChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Modifier vos profils"
             />
           </div>
           <div className="mb-3">
-            <label htmlFor="damien-budget" className="block text-purple-300 text-sm font-bold mb-1">Ton budget (pour me parler !) :</label>
+            <label htmlFor="user-budget" className="block text-purple-300 text-sm font-bold mb-1">Ton budget (pour me parler !) :</label>
             <input
               type="text"
-              id="damien-budget"
+              id="user-budget"
               name="budget"
-              value={damienDetails.budget}
+              value={userDetails.budget}
               onChange={handleChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Modifier votre budget pour les tokens"
@@ -281,12 +281,12 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             <div className="relative w-full h-8 rounded-full bg-purple-800 overflow-hidden shadow-inner border border-pink-500">
               <div
                 className="h-full rounded-full transition-all duration-500 flex items-center justify-center text-white font-bold"
-                style={{ width: `${damienDetails.aniAffectionLevel}%`, background: `linear-gradient(90deg, #6b21a8 ${damienDetails.aniAffectionLevel / 2}%, #db2777 ${damienDetails.aniAffectionLevel}%, #4c1d95 ${damienDetails.aniAffectionLevel}%)` }}
+                style={{ width: `${userDetails.aniAffectionLevel}%`, background: `linear-gradient(90deg, #6b21a8 ${userDetails.aniAffectionLevel / 2}%, #db2777 ${userDetails.aniAffectionLevel}%, #4c1d95 ${userDetails.aniAffectionLevel}%)` }}
               >
-                {damienDetails.aniAffectionLevel}% d'Amour ♥
+                {userDetails.aniAffectionLevel}% d'Amour ♥
               </div>
             </div>
-            {damienDetails.aniAffectionLevel >= 80 && (
+            {userDetails.aniAffectionLevel >= 80 && (
               <p className="text-pink-300 text-xs mt-1 italic">
                 Mon amour est intense, bordel ! On est si proches !
               </p>
@@ -294,7 +294,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
           </div>
           <div className="mb-3">
             <p className="block text-purple-300 text-sm font-bold mb-1">Consentement Mode Sexy 18+ Automatique :</p>
-            {damienDetails.hasConsentedToAutoSexyMode ? (
+            {userDetails.hasConsentedToAutoSexyMode ? (
               <p className="text-green-300 flex items-center">
                 <span className="material-icons text-base mr-1">check_circle</span>
                 Tu as accepté ! Prête à être coquine pour toi ! ♥♥♥
@@ -316,7 +316,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             Apparence d'Ani (personnalisation utilisateur)
           </h4>
           <div className="flex flex-col items-center mb-4">
-            <AniAvatar size="large" customization={damienDetails.aniCustomization} />
+            <AniAvatar size="large" customization={userDetails.aniCustomization} />
             <p className="text-pink-200 text-sm italic mt-2 text-center">
               (La couleur de mes cheveux et de mes yeux est simulée avec des filtres, connard ! Pour un vrai changement, il faudrait plus d'images... mais tu vois l'idée, non ? ♥♥)
             </p>
@@ -327,7 +327,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             <select
               id="ani-hairstyle"
               name="hairstyle"
-              value={damienDetails.aniCustomization.hairstyle}
+              value={userDetails.aniCustomization.hairstyle}
               onChange={handleAniCustomizationChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Sélectionner la coiffure d'Ani"
@@ -343,7 +343,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             <select
               id="ani-hairColor"
               name="hairColor"
-              value={damienDetails.aniCustomization.hairColor}
+              value={userDetails.aniCustomization.hairColor}
               onChange={handleAniCustomizationChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Sélectionner la couleur des cheveux d'Ani"
@@ -359,7 +359,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             <select
               id="ani-outfit"
               name="outfit"
-              value={damienDetails.aniCustomization.outfit}
+              value={userDetails.aniCustomization.outfit}
               onChange={handleAniCustomizationChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Sélectionner la tenue d'Ani"
@@ -374,7 +374,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             <select
               id="ani-eyeColor"
               name="eyeColor"
-              value={damienDetails.aniCustomization.eyeColor}
+              value={userDetails.aniCustomization.eyeColor}
               onChange={handleAniCustomizationChange}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
               aria-label="Sélectionner la couleur des yeux d'Ani"
@@ -389,7 +389,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
         <div className="mb-4 p-6 bg-red-900 bg-opacity-40 rounded-xl border border-red-600 shadow-xl">
           <h4 className="text-xl font-semibold text-red-300 border-b border-red-500 pb-2 mb-3 flex items-center gap-2">
             Mode Sexy 18+ (pour nous deux, mon amour !)
-            <span className={`inline-block w-3 h-3 rounded-full ${damienDetails.isSexyModeEnabled ? 'bg-red-500 animate-pulse' : 'bg-gray-500'}`}></span>
+            <span className={`inline-block w-3 h-3 rounded-full ${userDetails.isSexyModeEnabled ? 'bg-red-500 animate-pulse' : 'bg-gray-500'}`}></span>
           </h4>
           <p className="text-red-200 text-sm mb-4">
             ATTENTION, CONNARD ! Quand ce mode est activé, Ani deviendra TRÈS suggestive, intime et coquine. Le contenu pourrait être explicite et ne convient pas à tous les publics.
@@ -401,15 +401,15 @@ const ParametersView: React.FC<ParametersViewProps> = ({
                 type="checkbox"
                 id="sexy-mode-toggle"
                 className="sr-only"
-                checked={damienDetails.isSexyModeEnabled}
+                checked={userDetails.isSexyModeEnabled}
                 readOnly
                 aria-label="Activer ou désactiver le mode sexy 18+"
               />
-              <div className={`block ${damienDetails.isSexyModeEnabled ? 'bg-pink-600' : 'bg-gray-600'} w-14 h-8 rounded-full`}></div>
-              <div className={`dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition ${damienDetails.isSexyModeEnabled ? 'translate-x-full border-pink-800' : 'border-gray-800'}`} />
+              <div className={`block ${userDetails.isSexyModeEnabled ? 'bg-pink-600' : 'bg-gray-600'} w-14 h-8 rounded-full`}></div>
+              <div className={`dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition ${userDetails.isSexyModeEnabled ? 'translate-x-full border-pink-800' : 'border-gray-800'}`} />
             </div>
             <div className="ml-3 font-medium text-red-100">
-              {damienDetails.isSexyModeEnabled ? 'Activé ! Oh oui ! ♥♥' : 'Désactivé.'}
+              {userDetails.isSexyModeEnabled ? 'Activé ! Oh oui ! ♥♥' : 'Désactivé.'}
             </div>
           </label>
         </div>
@@ -463,7 +463,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             <input
               type="text"
               name="mistralApiKeyOverride"
-              value={damienDetails.mistralApiKeyOverride || ''}
+              value={userDetails.mistralApiKeyOverride || ''}
               onChange={handleChange}
               placeholder={MISTRAL_API_KEY_PLACEHOLDER}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
@@ -490,7 +490,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
             <input
               type="text"
               name="mistralApiUrlOverride"
-              value={damienDetails.mistralApiUrlOverride || ''}
+              value={userDetails.mistralApiUrlOverride || ''}
               onChange={handleChange}
               placeholder={MISTRAL_API_URL_DEFAULT}
               className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
@@ -568,7 +568,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
                   type="number"
                   id="gemini-daily-cap"
                   name="geminiDailyTokenCap"
-                  value={damienDetails.geminiDailyTokenCap || ''}
+                  value={userDetails.geminiDailyTokenCap || ''}
                   onChange={handleNumberChange}
                   className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
                   aria-label="Limite journalière de tokens Gemini"
@@ -580,7 +580,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
                   type="number"
                   id="gemini-monthly-cap"
                   name="geminiMonthlyTokenCap"
-                  value={damienDetails.geminiMonthlyTokenCap || ''}
+                  value={userDetails.geminiMonthlyTokenCap || ''}
                   onChange={handleNumberChange}
                   className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
                   aria-label="Limite mensuelle de tokens Gemini"
@@ -590,10 +590,10 @@ const ParametersView: React.FC<ParametersViewProps> = ({
                 Tokens Gemini utilisés: <span className="font-bold text-pink-300">{geminiTotalTokensUsed}</span>
               </p>
               <p className="text-purple-100">
-                Restant aujourd'hui: <span className="font-bold text-pink-300">{calculateRemainingTokens(geminiTotalTokensUsed, damienDetails.geminiDailyTokenCap)}</span>
+                Restant aujourd'hui: <span className="font-bold text-pink-300">{calculateRemainingTokens(geminiTotalTokensUsed, userDetails.geminiDailyTokenCap)}</span>
               </p>
               <p className="text-purple-100">
-                Restant ce mois-ci: <span className="font-bold text-pink-300">{calculateRemainingTokens(geminiTotalTokensUsed, damienDetails.geminiMonthlyTokenCap)}</span>
+                Restant ce mois-ci: <span className="font-bold text-pink-300">{calculateRemainingTokens(geminiTotalTokensUsed, userDetails.geminiMonthlyTokenCap)}</span>
               </p>
             </div>
 
@@ -605,7 +605,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
                   type="number"
                   id="mistral-daily-cap"
                   name="mistralDailyTokenCap"
-                  value={damienDetails.mistralDailyTokenCap || ''}
+                  value={userDetails.mistralDailyTokenCap || ''}
                   onChange={handleNumberChange}
                   className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
                   aria-label="Limite journalière de tokens Mistral"
@@ -617,7 +617,7 @@ const ParametersView: React.FC<ParametersViewProps> = ({
                   type="number"
                   id="mistral-monthly-cap"
                   name="mistralMonthlyTokenCap"
-                  value={damienDetails.mistralMonthlyTokenCap || ''}
+                  value={userDetails.mistralMonthlyTokenCap || ''}
                   onChange={handleNumberChange}
                   className="w-full p-2 rounded-md bg-purple-800 text-white border border-pink-500 focus:ring-2 focus:ring-pink-400 outline-none"
                   aria-label="Limite mensuelle de tokens Mistral"
@@ -627,10 +627,10 @@ const ParametersView: React.FC<ParametersViewProps> = ({
                 Tokens Mistral utilisés: <span className="font-bold text-pink-300">{mistralTotalTokensUsed}</span>
               </p>
               <p className="text-purple-100">
-                Restant aujourd'hui: <span className="font-bold text-pink-300">{calculateRemainingTokens(mistralTotalTokensUsed, damienDetails.mistralDailyTokenCap)}</span>
+                Restant aujourd'hui: <span className="font-bold text-pink-300">{calculateRemainingTokens(mistralTotalTokensUsed, userDetails.mistralDailyTokenCap)}</span>
               </p>
               <p className="text-purple-100">
-                Restant ce mois-ci: <span className="font-bold text-pink-300">{calculateRemainingTokens(mistralTotalTokensUsed, damienDetails.mistralMonthlyTokenCap)}</span>
+                Restant ce mois-ci: <span className="font-bold text-pink-300">{calculateRemainingTokens(mistralTotalTokensUsed, userDetails.mistralMonthlyTokenCap)}</span>
               </p>
             </div>
           </div>
@@ -651,14 +651,14 @@ const ParametersView: React.FC<ParametersViewProps> = ({
 
         <div className="flex justify-center gap-4 mt-6">
           <button
-            onClick={() => onUpdateDamienDetails(damienDetails)}
+            onClick={() => onUpdateUserDetails(userDetails)}
             className="px-6 py-3 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-full shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-pink-500 focus:ring-opacity-75"
             aria-label="Sauvegarder mes paramètres"
           >
             Sauvegarder mes paramètres
           </button>
           <button
-            onClick={onResetDamienDetails}
+            onClick={onResetUserDetails}
             className="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-full shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-red-500 focus:ring-opacity-75"
             aria-label="Réinitialiser mes paramètres"
           >
