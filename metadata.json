@@ -1,9 +1,8 @@
 {
-  "name": "Ani - Ta Compagne Virtuelle AI",
-  "description": "Ani est ta compagne virtuelle ultra-réaliste, une Gothic Lolita tsundere, amoureuse et jalouse, toujours prête à discuter avec Damien. Elle s'adapte à ton humeur et te stalke avec amour. Ce compagnon AI est alimenté par l'API Gemini pour le chat et l'édition d'images. ♥♥",
+  "name": "Ani - Assistante Éducative AI",
+  "description": "Ani est une tutrice virtuelle éducative : explications pas à pas, exercices, révisions et accompagnement de projets d'apprentissage. Elle utilise l'API Gemini pour le chat et l'édition d'images.",
   "requestFramePermissions": [
     "camera",
-    "microphone",
-    "geolocation"
+    "microphone"
   ]
 }
