@@ -8,7 +8,7 @@ Compagne virtuelle Ani (React + TypeScript + Vite) avec Gemini et Mistral.
 - Personnalité Ani (Base / Eve / Ara) + mode Sexy 18+ optionnel
 - Édition d'images via Gemini
 - Historique local (localStorage), recherche, synthèse vocale FR
-- Paramètres Damien / quotas / clés API
+- Paramètres utilisateur / quotas / configuration IA
 
 ## Stack
 
@@ -120,9 +120,7 @@ Le serveur local utilisé ici est le serveur de développement **Vite**. Il sert
 
 - Les outils (`tools/`) sont encore des mocks : le chat fonctionne, les actions externes sont simulées.
 - Les historiques de prompts lourds ne sont plus versionnés.
+- Les valeurs de profil fournies dans le dépôt sont des exemples neutres ; renseigne tes propres paramètres localement.
+- Ne place aucune information personnelle dans les fichiers suivis par Git.
 - **Ne publie jamais ton fichier `.env` ni une clé API réelle dans le dépôt.**
 - Si une clé API a été exposée publiquement, révoque-la immédiatement et crée-en une nouvelle.
-
-## Auteur
-
-Damien Vautrain (@Betechiot208695)
