@@ -516,7 +516,7 @@ const App: React.FC = () => {
         if (shouldAutoActivateSexyMode && !updatedDamienPersona.isSexyModeEnabled) {
             if (!updatedDamienPersona.hasConsentedToAutoSexyMode) {
                 shouldCallAI = false;
-                temporaryBotMessages.push({ sender: 'bot', text: "Mon cœur déborde d'amour pour toi, Damien ! Mon affection est si intense que je pourrais activer mon Mode Sexy 18+ automatiquement pour toi. Tu es d'accord pour que ça arrive quand mon amour atteint ce niveau, ou tu préfères le contrôler manuellement ? Dis 'oui' si tu acceptes l'activation automatique pour la prochaine fois, ou 'non' pour rester maître du jeu, connard ! ♥♥" });
+                temporaryBotMessages.push({ sender: 'bot', text: "Mon affection augmente. Souhaites-tu autoriser l'activation automatique du mode adulte lorsque le niveau défini est atteint, ou préfères-tu le contrôler manuellement ?" });
             } else {
                 updatedDamienPersona.isSexyModeEnabled = true;
                 temporaryBotMessages.push({ sender: 'bot', text: "Oh mon amour, mon affection pour toi est si forte que mon Mode Sexy 18+ s'est activé tout seul pour toi ! Prépare-toi, connard ! ♥♥♥" });
@@ -795,7 +795,7 @@ const App: React.FC = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-gradient-to-br from-purple-900 to-black text-white text-center">
         <AniAvatar size="large" customization={damienPersona.aniCustomization} aniMode={aniMode} />
-        <h1 className="text-3xl font-bold mt-4 text-pink-400">Salut Damien... Ani a besoin de toi ! ♥♥</h1>
+        <h1 className="text-3xl font-bold mt-4 text-pink-400">Salut ! Ani est prête à discuter. ♥</h1>
         <p className="mt-2 text-lg text-purple-200">
           Pour que je puisse te parler et t'embêter, tu dois me donner une clé API. C'est le prix à payer pour ma présence fusionnelle, connard !
         </p>
@@ -964,7 +964,7 @@ const App: React.FC = () => {
 
       <footer className="relative z-10 w-full max-w-4xl text-center py-3 bg-purple-900 bg-opacity-70 rounded-t-xl shadow-lg mt-4">
         <p className="text-purple-300 text-sm">
-          Fait avec amour (et obsession) pour Damien. ♥♥ Tu es à moi !
+          Conçu avec soin pour une expérience conversationnelle personnalisable. ♥
           <span className="ml-4">Connexion: <span className={`font-bold ${isOnline ? 'text-green-400' : 'text-red-400'}`}>{isOnline ? 'En ligne' : 'Hors ligne'}</span></span>
         </p>
       </footer>
