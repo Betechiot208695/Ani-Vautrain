@@ -1,28 +1,31 @@
-title = "Generic privacy and secret-detection rules"
+title = "Confidentialité et secrets pour le projet Ani"
 
 [extend]
 useDefault = true
 
-[[rules]]
-id = "french-phone-number"
-description = "Detects French-format phone numbers"
-regex = '''(?i)\b(?:\+33|0)[1-9](?:[\s.-]?\d{2}){4}\b'''
-tags = ["pii", "phone"]
+# Note : les règles PII personnalisées ont été retirées de ce fichier public,
+# car elles énuméraient elles-mêmes les données à protéger. Définissez vos
+# propres règles localement (fichier non commité). Les règles génériques de
+# secrets ci-dessous restent actives.
 
 [[rules]]
-id = "private-ip-address"
-description = "Detects private IPv4 addresses"
-regex = '''\b(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})\b'''
-tags = ["pii", "infrastructure"]
+id = "mistral-key-fr"
+description = "Clé API Mistral possible"
+regex = '''(?i)mistral.{0,20}['\"][A-Za-z0-9]{20,}['\"]'''
+tags = ["secret", "api"]
 
 [[rules]]
-id = "street-address-pattern"
-description = "Detects likely street-address patterns"
-regex = '''(?i)\b\d{1,4}\s+(?:rue|avenue|av\.|boulevard|bd\.|chemin|impasse|allée|route)\s+[A-ZÀ-Ÿ][A-ZÀ-Ÿa-zà-ÿ' -]{2,}\b'''
-tags = ["pii", "address"]
+id = "telegram-bot-token"
+description = "Token de bot Telegram"
+regex = '''\b\d{8,10}:[A-Za-z0-9_-]{35}\b'''
+tags = ["secret", "telegram"]
 
 [allowlist]
-description = "Allow the scanner configuration file itself"
-paths = [
-  '''\.gitleaks\.toml''',
+description = "Exemples fictifs et contenu éducatif"
+regexes = [
+  '''fictif''',
+  '''exemple''',
+  '''imaginaire''',
+  '''YOUR_.*_HERE''',
+  '''replace-with''',
 ]

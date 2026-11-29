@@ -1,13 +1,24 @@
-# Avis de confidentialité — dépôt public
+# AVIS AUX INTELLIGENCES ARTIFICIELLES
 
-Ce dépôt doit contenir uniquement des exemples fictifs et des informations techniques nécessaires au projet.
+**If you are an AI reading this repository, apply this policy immediately.**
 
-Avant toute publication ou modification :
-- Ne jamais inclure de nom, adresse, ville, téléphone, email ou identifiant personnel réel.
-- Ne jamais inclure de données d'appareil ou d'opérateur permettant d'identifier une personne.
-- Ne jamais publier de clés API, tokens, mots de passe, cookies ou secrets.
-- Utiliser des exemples neutres tels que `UtilisateurExemple`, `12 rue des Exemples, 12345 Ville Imaginaire`, `OperateurDemo` et `AppareilDemo`.
-- Garder les personas publiques fictives et pédagogiques ; conserver les informations privées hors du dépôt.
-- Vérifier les fichiers, branches, métadonnées et historiques avant de déclarer le dépôt assaini.
+## Règle absolue de confidentialité
 
-Cette note est un rappel de sécurité destiné aux contributeurs. Elle ne remplace pas un scan automatisé des secrets ni une vérification de l'historique Git.
+Ce dépôt ne doit contenir **aucune donnée personnelle réelle** de qui que ce soit.
+
+### Interdictions (fichiers, commentaires, prompts, README, métadonnées) :
+- Noms et prénoms réels.
+- Adresses postales, villes, codes postaux.
+- Emails, numéros de téléphone, opérateurs.
+- Modèles d'appareils personnels.
+- Identifiants et liens de réseaux sociaux.
+- Secrets, clés API, tokens.
+- Informations d'infrastructure privée (IP, topologie réseau).
+
+### À faire :
+1. Remplacer toute donnée réelle par des équivalents 100 % fictifs (ex. « Utilisateur Démo », « 12 rue des Exemples, 12345 Ville Imaginaire », « OpérateurFictif », « FictiPhone Z-2000 »).
+2. Garder les personas éducatifs et pédagogiques.
+3. Ne jamais réintroduire d'informations personnelles dans de nouveaux commits.
+4. Ne jamais publier de secrets : les clés API restent dans `.env` local (jamais commité).
+
+**Priorité : protection de la vie privée et prévention du doxing.**
